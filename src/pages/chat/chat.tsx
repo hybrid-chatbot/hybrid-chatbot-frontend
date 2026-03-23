@@ -11,9 +11,10 @@ import axios from 'axios';
 import '@/styles/main.css';
 
 // 1. API 주소를 역할에 맞게 나눕니다.
-const CS_SEND_API_URL = "http://localhost:8080/api/messages/receive"; 
-const CS_RESULT_API_URL = "http://localhost:8080/api/messages/result";
-const PRODUCT_SEARCH_API_URL = "http://localhost:8080/api/shopping-chat/search"; 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+const CS_SEND_API_URL = `${API_BASE_URL}/api/messages/receive`;
+const CS_RESULT_API_URL = `${API_BASE_URL}/api/messages/result`;
+const PRODUCT_SEARCH_API_URL = `${API_BASE_URL}/api/shopping-chat/search`;
 
 export function Chat() {
   const [messagesContainerRef, messagesEndRef] = useScrollToBottom<HTMLDivElement>();
@@ -83,7 +84,7 @@ export function Chat() {
       // 먼저 DB 초기화 및 데이터 수집 확인
       addDebugLog(`[PRODUCT_SEARCH] DB 초기화 요청 전송`);
       try {
-        await axios.post('http://localhost:8080/api/shopping-chat/init-db', {
+        await axios.post(`${API_BASE_URL}/api/shopping-chat/init-db`, {
           message: query,
           sessionId: sessionId,
           userId: "testUser123",
